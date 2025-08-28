@@ -1,0 +1,119 @@
+openapi: 3.0.3
+info:
+  title: AI Product Intelligence Gateway
+  version: "0.1.0"
+servers:
+  - url: http://localhost:8080
+paths:
+  /health:
+    get:
+      summary: Health check
+      responses:
+        '200':
+          description: ok
+  /api/match:
+    post:
+      summary: Match a free-text query to known products
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/MatchRequest'
+      responses:
+        '200':
+          description: Match results
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/MatchResponse'
+  /api/sentiment/{product_id}:
+    get:
+      summary: Get sentiment summary for a product
+      parameters:
+        - name: product_id
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Sentiment summary
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SentimentSummary'
+  /api/forecast/{product_id}:
+    get:
+      summary: Forecast prices for a product at a retailer
+      parameters:
+        - name: product_id
+          in: path
+          required: true
+          schema:
+            type: string
+        - name: retailer
+          in: query
+          required: true
+          schema:
+            type: string
+        - name: horizon_hours
+          in: query
+          required: false
+          schema:
+            type: integer
+            default: 24
+      responses:
+        '200':
+          description: Forecast result
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ForecastResult'
+components:
+  schemas:
+    MatchRequest:
+      type: object
+      properties:
+        query: { type: string }
+        k: { type: integer, default: 5 }
+      required: [query]
+    MatchCandidate:
+      type: object
+      properties:
+        product_id: { type: string }
+        score: { type: number }
+    MatchResponse:
+      type: object
+      properties:
+        query: { type: string }
+        results:
+          type: array
+          items:
+            $ref: '#/components/schemas/MatchCandidate'
+    SentimentSummary:
+      type: object
+      properties:
+        product_id: { type: string }
+        n_reviews: { type: integer }
+        avg_rating: { type: number }
+        sentiment: { type: number }
+        pros:
+          type: array
+          items: { type: string }
+        cons:
+          type: array
+          items: { type: string }
+        summary: { type: string }
+    ForecastResult:
+      type: object
+      properties:
+        product_id: { type: string }
+        retailer: { type: string }
+        horizon_hours: { type: integer }
+        forecast:
+          type: array
+          items: { type: number }
+        anomalies:
+          type: array
+          items: { type: string }

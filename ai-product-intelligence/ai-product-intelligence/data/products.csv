@@ -1,0 +1,5 @@
+product_id,title,brand,category,gtin,sku
+p1,Acme XPhone 12 128GB,Acme,Smartphones,1111111111111,ACX12-128
+p2,Acme XPhone 12 256GB,Acme,Smartphones,1111111111112,ACX12-256
+p3,Globex Ultrabook 14,Globex,Laptops,2222222222222,GLXU14
+p4,Initech 55" 4K TV,Initech,Televisions,3333333333333,INT55-4K

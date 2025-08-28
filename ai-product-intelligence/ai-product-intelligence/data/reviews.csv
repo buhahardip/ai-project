@@ -1,0 +1,6 @@
+review_id,product_id,rating,text,lang,verified,ts
+r1,p1,4.5,"Great battery life, camera is sharp",en,True,2025-08-20T10:00:00
+r2,p1,3.0,"Good phone but overpriced",en,True,2025-08-22T09:00:00
+r3,p3,5.0,"Lightweight and fast for development",en,False,2025-08-21T12:00:00
+r4,p4,2.5,"Colors look washed out. Remote is clunky.",en,True,2025-08-18T18:00:00
+r5,p2,4.0,"More storage is useful, but battery drains quicker",en,False,2025-08-19T08:30:00
